@@ -3,124 +3,355 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vigarinho Workshop • Links</title>
+  <title>The Vigarinho Workshop</title>
+  <link rel="icon" type="image/png" href="images/android-chrome-512x512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Jost:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
   <style>
-    /* Make video cover entire background */
-    body, html {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      font-family: Arial, sans-serif;
-      color: #fff; /* text color on video */
-      text-align: center;
+    :root {
+      --linen:       #f7f2ea;
+      --parchment:   #efe8d8;
+      --sand:        #ddd0b8;
+      --blush:       #e8c9b4;
+      --terracotta:  #c47a5a;
+      --terra-muted: #d4967d;
+      --sage:        #7a9b72;
+      --warm-brown:  #6b4c38;
+      --ink:         #3d2c20;
+      --muted:       #9b8878;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      min-height: 100vh;
+    }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--linen);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 20px;
       overflow-x: hidden;
+      position: relative;
     }
 
-    .background-video {
+    /* ── Grain texture ── */
+    body::before {
+      content: '';
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: -1; /* behind content */
-      filter: brightness(50%); /* darken for readability */
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      background-size: 200px;
+      pointer-events: none;
+      z-index: 0;
     }
 
-    /* Page content */
-    .content {
+    /* ── Decorative blobs ── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 45% at 15% 10%, rgba(232,201,180,0.45) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 88% 80%, rgba(196,122,90,0.13) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 75% 10%, rgba(122,155,114,0.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Card ── */
+    .card {
       position: relative;
       z-index: 1;
-      padding: 20px;
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255,255,255,0.65);
+      border: 1px solid rgba(221,208,184,0.7);
+      border-radius: 12px;
+      padding: 44px 36px 48px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow:
+        0 1px 2px rgba(90,60,40,0.04),
+        0 8px 32px rgba(90,60,40,0.09),
+        0 24px 60px rgba(90,60,40,0.06);
+      animation: fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) both;
     }
 
-    img.logo {
-      width: 200px;
-      border-radius: 20%;
-      margin-bottom: 20px;
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
 
-    h1 {
-      font-size: 1.8em;
-      margin: 5px 0;
+    /* ── Top ornament ── */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 30px;
+      animation: fadeUp 0.8s 0.05s cubic-bezier(0.22,1,0.36,1) both;
+    }
+    .ornament-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--sand));
+    }
+    .ornament-line.right {
+      background: linear-gradient(to left, transparent, var(--sand));
+    }
+    .ornament-diamond {
+      width: 6px; height: 6px;
+      background: var(--terracotta);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+      opacity: 0.6;
     }
 
-    p.tagline {
-      font-size: 1em;
-      color: #ddd;
-      margin-bottom: 15px;
+    /* ── Logo ── */
+    .logo-wrap {
+      margin-bottom: 18px;
+      animation: fadeUp 0.8s 0.1s cubic-bezier(0.22,1,0.36,1) both;
+    }
+    .logo-wrap img {
+      width: 100px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(90,60,40,0.12);
     }
 
-    .socials a {
-      margin: 0 8px;
-      border-radius: 50%;
-      display: inline-block;
+    /* ── Name ── */
+    .shop-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      color: var(--ink);
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+      animation: fadeUp 0.8s 0.15s cubic-bezier(0.22,1,0.36,1) both;
+    }
+    .shop-name em {
+      font-style: italic;
+      color: var(--terracotta);
     }
 
-    .socials img {
-      width: 28px;
-      height: 28px;
-      border-radius: 0%;
-      filter: grayscale(100%);
-      transition: transform 0.3s, filter 0.3s;
+    /* ── Tagline ── */
+    .tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      margin-bottom: 30px;
+      animation: fadeUp 0.8s 0.18s cubic-bezier(0.22,1,0.36,1) both;
     }
 
-    .socials img:hover {
-      filter: grayscale(0%);
-      transform: scale(1.1);
+    /* ── Divider ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      animation: fadeUp 0.8s 0.22s cubic-bezier(0.22,1,0.36,1) both;
+    }
+    .divider hr {
+      flex: 1;
+      border: none;
+      border-top: 1px solid var(--sand);
+    }
+    .divider span {
+      font-size: 0.58rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
 
-    .links a {
-      display: block;
+    /* ── Links ── */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: fadeUp 0.8s 0.26s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
       text-decoration: none;
-      background: rgba(0,0,0,0.7); /* semi-transparent on video */
-      color: white;
-      padding: 14px;
-      margin: 8px 0;
-      border-radius: 6px;
-      font-weight: bold;
-      transition: background 0.3s;
+      padding: 13px 18px;
+      border: 1px solid var(--sand);
+      border-radius: 8px;
+      background: rgba(255,255,255,0.55);
+      color: var(--ink);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: background 0.22s, border-color 0.22s, transform 0.2s, box-shadow 0.22s;
+      position: relative;
+      overflow: hidden;
+      text-align: left;
     }
 
-    .links a:hover {
-      background: rgba(255,255,255,0.2);
+    .link-btn:hover {
+      background: rgba(255,255,255,0.9);
+      border-color: rgba(196,122,90,0.45);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(90,60,40,0.10);
+    }
+    .link-btn:active {
+      transform: translateY(0);
+    }
+
+    /* ── Icon circles ── */
+    .btn-icon {
+      width: 34px; height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 15px;
+    }
+
+    .btn-icon img {
+      width: 18px; height: 18px;
+      object-fit: contain;
+    }
+
+    /* Per-button accent backgrounds */
+    .link-btn.portfolio .btn-icon  { background: rgba(196,122,90,0.12); }
+    .link-btn.etsy      .btn-icon  { background: rgba(241,100,30,0.10); }
+    .link-btn.insta     .btn-icon  { background: rgba(199,103,176,0.10); }
+    .link-btn.email     .btn-icon  { background: rgba(155,136,120,0.12); }
+    .link-btn.custom    .btn-icon  { background: rgba(122,155,114,0.12); }
+
+    .btn-label { flex: 1; }
+    .btn-arrow {
+      font-size: 0.85rem;
+      color: var(--muted);
+      transition: transform 0.2s, color 0.2s;
+    }
+    .link-btn:hover .btn-arrow {
+      transform: translateX(3px);
+      color: var(--terracotta);
+    }
+
+    /* ── Bottom ornament ── */
+    .ornament-bottom {
+      margin-top: 30px;
+      animation: fadeUp 0.8s 0.38s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 18px;
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0.6;
+      animation: fadeUp 0.8s 0.42s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 36px 24px 40px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Background video -->
-  <video class="background-video" autoplay muted loop>
-    <source src="videos/background.mp4" type="video/mp4">
-    Your browser does not support HTML5 video.
-  </video>
+  <div class="card">
 
-  <!-- Page content -->
-  <div class="content">
-    <!-- Your Logo -->
-    <img src="images/logo.png" alt="Vigarinhos Workshop Logo" class="logo">
+    <!-- Top ornament -->
+    <div class="ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line right"></div>
+    </div>
 
-    <!-- Title and tagline -->
-    <!-- <h1>Vigarinho Workshop</h1> -->
+    <!-- Logo -->
+    <div class="logo-wrap">
+      <img src="images/logo.png" alt="The Vigarinho Workshop">
+    </div>
+
+    <!-- Name -->
+    <h1 class="shop-name">The <em>Vigarinho</em> Workshop</h1>
+
+    <!-- Tagline -->
     <p class="tagline">Crafting Memories, One Gift at a Time</p>
 
-    <!-- Social Icons -->
-    <div class="socials">
-      <a href="https://instagram.com/davidvigarinho" target="_blank">
-        <img src="images/instagram.png" alt="Instagram">
-      </a>
-      <a href="mailto:info@vigarinhoworkshop.com">
-        <img src="images/gmail.png" alt="Email">
-      </a>
+    <!-- Divider -->
+    <div class="divider">
+      <hr><span>Find us here</span><hr>
     </div>
 
-    <!-- Link Buttons -->
+    <!-- Links -->
     <div class="links">
-      <a href="https://instagram.com/davidvigarinho" target="_blank">Follow on Instagram</a>
-      <a href="https://vigarinhoworkshop.com/shop" target="_blank">Visit My Shop</a>
-      <a href="https://vigarinhoworkshop.com/custom-orders" target="_blank">Custom Order Request</a>
-      <a href="mailto:info@vigarinhoworkshop.com">Contact Me</a>
+
+      <a href="portfolio.html" class="link-btn portfolio">
+        <div class="btn-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="3" width="7" height="7" rx="1" fill="var(--terracotta)" opacity="0.8"/>
+            <rect x="14" y="3" width="7" height="7" rx="1" fill="var(--terracotta)" opacity="0.8"/>
+            <rect x="3" y="14" width="7" height="7" rx="1" fill="var(--terracotta)" opacity="0.8"/>
+            <rect x="14" y="14" width="7" height="7" rx="1" fill="var(--terracotta)" opacity="0.8"/>
+          </svg>
+        </div>
+        <span class="btn-label">Our Portfolio</span>
+        <span class="btn-arrow">→</span>
+      </a>
+
+      <a href="https://www.etsy.com/shop/YOURSHOPNAME" target="_blank" class="link-btn etsy">
+        <div class="btn-icon">
+          <img src="images/etsy.png" alt="">
+        </div>
+        <span class="btn-label">Etsy Shop</span>
+        <span class="btn-arrow">→</span>
+      </a>
+
+      <a href="https://instagram.com/davidvigarinho" target="_blank" class="link-btn insta">
+        <div class="btn-icon">
+          <img src="images/instagram.png" alt="">
+        </div>
+        <span class="btn-label">Instagram</span>
+        <span class="btn-arrow">→</span>
+      </a>
+
+      <a href="mailto:info@vigarinhoworkshop.com" class="link-btn email">
+        <div class="btn-icon">
+          <img src="images/gmail.png" alt="">
+        </div>
+        <span class="btn-label">Email Us</span>
+        <span class="btn-arrow">→</span>
+      </a>
+
+      <a href="mailto:info@vigarinhoworkshop.com?subject=Custom%20Order%20Request" class="link-btn custom">
+        <div class="btn-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" fill="var(--sage)"/>
+          </svg>
+        </div>
+        <span class="btn-label">Custom Order</span>
+        <span class="btn-arrow">→</span>
+      </a>
+
     </div>
+
+    <!-- Bottom ornament -->
+    <div class="ornament ornament-bottom">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line right"></div>
+    </div>
+
+    <!-- Footer -->
+    <p class="footer">© 2025 The Vigarinho Workshop &nbsp;·&nbsp; Handcrafted with love</p>
+
   </div>
 
 </body>

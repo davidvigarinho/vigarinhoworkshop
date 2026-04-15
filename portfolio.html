@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio — The Vigarinho Workshop</title>
+  <link rel="icon" type="image/png" href="images/android-chrome-512x512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --linen:        #f7f2ea;
+      --parchment:    #efe8d8;
+      --sand:         #ddd0b8;
+      --blush:        #e8c9b4;
+      --terracotta:   #c47a5a;
+      --terra-light:  #d9937a;
+      --sage:         #7a9b72;
+      --sage-light:   #a8c4a0;
+      --warm-brown:   #6b4c38;
+      --ink:          #3d2c20;
+      --muted:        #9b8878;
+      --card-shadow:  0 2px 24px rgba(90,60,40,0.10);
+      --card-shadow-hover: 0 8px 40px rgba(90,60,40,0.18);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Jost', sans-serif;
+      background: var(--linen);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── Soft grain texture ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      background-size: 200px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 1;
+    }
+
+    /* ── Page wrapper ── */
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px 100px;
+    }
+
+    /* ── Top bar ── */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 0 0;
+      margin-bottom: 56px;
+      animation: fadeDown 0.6s ease both;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--terracotta); }
+    .back-link svg { transition: transform 0.2s; }
+    .back-link:hover svg { transform: translateX(-3px); }
+
+    .topbar-logo {
+      width: 52px;
+      border-radius: 10px;
+      opacity: 0.9;
+    }
+
+    .topbar-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      border: 1px solid rgba(196,122,90,0.4);
+      border-radius: 2px;
+      padding: 8px 16px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .topbar-cta:hover {
+      background: rgba(196,122,90,0.08);
+      border-color: var(--terracotta);
+    }
+
+    /* ── Hero header ── */
+    .hero {
+      text-align: center;
+      margin-bottom: 52px;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 16px;
+    }
+    .eyebrow-line {
+      width: 32px;
+      height: 1px;
+      background: var(--terracotta);
+      opacity: 0.5;
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      line-height: 1.05;
+      margin-bottom: 14px;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Filter tabs ── */
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 52px;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .filter-btn {
+      padding: 8px 20px;
+      border: 1px solid var(--sand);
+      border-radius: 30px;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.22s;
+    }
+    .filter-btn:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+      background: rgba(196,122,90,0.05);
+    }
+    .filter-btn.active {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #fff;
+    }
+
+    /* ── Grid ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+
+    /* ── Product card ── */
+    .product-card {
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.32s cubic-bezier(0.22,1,0.36,1), box-shadow 0.32s;
+      cursor: pointer;
+      animation: fadeUp 0.55s ease both;
+      position: relative;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    /* Image container */
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: var(--parchment);
+    }
+
+    .card-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.22,1,0.36,1);
+    }
+    .product-card:hover .card-img { transform: scale(1.04); }
+
+    /* Placeholder visual */
+    .card-placeholder-bg {
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(155deg, var(--parchment) 0%, var(--blush) 100%);
+      transition: transform 0.5s cubic-bezier(0.22,1,0.36,1);
+    }
+    .product-card:hover .card-placeholder-bg { transform: scale(1.04); }
+
+    .placeholder-icon { opacity: 0.3; }
+    .placeholder-caption {
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      opacity: 0.6;
+    }
+
+    /* Hover overlay */
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(61,44,32,0.55) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.32s;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+    .product-card:hover .card-overlay { opacity: 1; }
+
+    .overlay-peek {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(247,242,234,0.9);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Photo count badge */
+    .photo-count {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(247,242,234,0.9);
+      backdrop-filter: blur(4px);
+      border-radius: 20px;
+      padding: 4px 10px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--warm-brown);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .product-card:hover .photo-count { opacity: 1; }
+
+    /* Category chip */
+    .card-category-chip {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(247,242,234,0.88);
+      backdrop-filter: blur(4px);
+      border-radius: 2px;
+      padding: 4px 10px;
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+
+    /* Card body */
+    .card-body {
+      padding: 16px 18px 20px;
+      border-top: 1px solid var(--parchment);
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+      line-height: 1.25;
+    }
+
+    .card-desc-short {
+      font-size: 0.73rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .status-dot::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--sage);
+    }
+    .status-dot.custom::before { background: var(--terracotta); }
+    .status-dot.seasonal::before { background: #b8956e; }
+
+    .view-more {
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+    .product-card:hover .view-more { opacity: 1; }
+
+    /* Stagger animations */
+    .product-card:nth-child(1) { animation-delay: 0.10s; }
+    .product-card:nth-child(2) { animation-delay: 0.17s; }
+    .product-card:nth-child(3) { animation-delay: 0.24s; }
+    .product-card:nth-child(4) { animation-delay: 0.31s; }
+    .product-card:nth-child(5) { animation-delay: 0.38s; }
+    .product-card:nth-child(6) { animation-delay: 0.45s; }
+
+    /* ── CTA strip ── */
+    .cta-strip {
+      margin-top: 72px;
+      padding: 52px 48px;
+      background: linear-gradient(135deg, var(--parchment) 0%, var(--blush) 100%);
+      border-radius: 8px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-strip::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(196,122,90,0.08), transparent 65%);
+    }
+    .cta-strip-content { position: relative; z-index: 1; }
+
+    .cta-heading {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      color: var(--ink);
+      margin-bottom: 8px;
+      font-style: italic;
+    }
+    .cta-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      padding: 14px 34px;
+      border-radius: 3px;
+      background: var(--terracotta);
+      color: #fff;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: background 0.2s, transform 0.2s;
+      box-shadow: 0 4px 20px rgba(196,122,90,0.3);
+    }
+    .cta-btn:hover { background: var(--warm-brown); transform: translateY(-1px); }
+
+    /* ── Footer ── */
+    .page-footer {
+      margin-top: 52px;
+      padding-top: 28px;
+      border-top: 1px solid var(--sand);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-text {
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0.7;
+    }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+    .footer-links a {
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      opacity: 0.7;
+      transition: opacity 0.2s, color 0.2s;
+    }
+    .footer-links a:hover { opacity: 1; color: var(--terracotta); }
+
+    /* ═══════════════════════════════════════
+       LIGHTBOX
+    ═══════════════════════════════════════ */
+    .lb-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(30,20,12,0.80);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeIn 0.25s ease;
+    }
+    .lb-backdrop.open { display: flex; }
+
+    .lb-modal {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      grid-template-rows: 1fr auto;
+      width: 100%;
+      max-width: 1060px;
+      max-height: 90vh;
+      background: var(--linen);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.4);
+      animation: scaleIn 0.3s cubic-bezier(0.22,1,0.36,1) both;
+      position: relative;
+    }
+
+    /* Main image panel */
+    .lb-image-panel {
+      position: relative;
+      background: var(--parchment);
+      overflow: hidden;
+      grid-row: 1 / 2;
+    }
+
+    .lb-main-img {
+      width: 100%; height: 100%;
+      min-height: 420px;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.25s;
+    }
+
+    .lb-placeholder-main {
+      width: 100%; height: 100%;
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: linear-gradient(155deg, var(--parchment) 0%, var(--blush) 80%);
+    }
+    .lb-placeholder-main .placeholder-icon { opacity: 0.2; }
+    .lb-placeholder-main .add-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      opacity: 0.6;
+    }
+
+    /* Prev / Next arrows */
+    .lb-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px; height: 40px;
+      background: rgba(247,242,234,0.9);
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      z-index: 10;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+      color: var(--warm-brown);
+    }
+    .lb-arrow:hover {
+      background: #fff;
+      transform: translateY(-50%) scale(1.08);
+    }
+    .lb-arrow.prev { left: 14px; }
+    .lb-arrow.next { right: 14px; }
+    .lb-arrow[hidden] { display: none; }
+
+    /* Image counter */
+    .lb-counter {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(61,44,32,0.65);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: rgba(247,242,234,0.9);
+    }
+
+    /* ── Thumbnail strip ── */
+    .lb-thumbs {
+      grid-column: 1 / 2;
+      grid-row: 2 / 3;
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px;
+      background: var(--parchment);
+      border-top: 1px solid var(--sand);
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--sand) transparent;
+    }
+    .lb-thumbs::-webkit-scrollbar { height: 4px; }
+    .lb-thumbs::-webkit-scrollbar-track { background: transparent; }
+    .lb-thumbs::-webkit-scrollbar-thumb { background: var(--sand); border-radius: 2px; }
+
+    .lb-thumb {
+      flex-shrink: 0;
+      width: 60px; height: 60px;
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.2s, opacity 0.2s;
+      opacity: 0.6;
+      background: var(--blush);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-thumb.active {
+      border-color: var(--terracotta);
+      opacity: 1;
+    }
+    .lb-thumb:hover { opacity: 0.9; }
+    .lb-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .lb-thumb-placeholder {
+      width: 100%; height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--parchment), var(--blush));
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      opacity: 0.7;
+    }
+
+    /* ── Info panel ── */
+    .lb-info-panel {
+      grid-column: 2 / 3;
+      grid-row: 1 / 3;
+      padding: 36px 32px 36px;
+      overflow-y: auto;
+      border-left: 1px solid var(--sand);
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .lb-category {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 10px;
+    }
+
+    .lb-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .lb-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 20px;
+    }
+    .lb-status::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--sage);
+    }
+    .lb-status.custom { color: var(--terracotta); }
+    .lb-status.custom::before { background: var(--terracotta); }
+    .lb-status.seasonal { color: #b8956e; }
+    .lb-status.seasonal::before { background: #b8956e; }
+
+    .lb-divider {
+      width: 32px;
+      height: 1px;
+      background: var(--sand);
+      margin-bottom: 18px;
+    }
+
+    .lb-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--warm-brown);
+      margin-bottom: 28px;
+      flex: 1;
+    }
+
+    /* Details list */
+    .lb-details {
+      list-style: none;
+      border-top: 1px solid var(--sand);
+      border-bottom: 1px solid var(--sand);
+      padding: 16px 0;
+      margin-bottom: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .lb-details li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .lb-details li svg { flex-shrink: 0; margin-top: 1px; color: var(--terracotta); }
+    .lb-details li strong { color: var(--ink); font-weight: 500; }
+
+    /* Action buttons */
+    .lb-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lb-btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 13px 20px;
+      border-radius: 3px;
+      background: var(--terracotta);
+      color: #fff;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: background 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .lb-btn-primary:hover { background: var(--warm-brown); }
+
+    .lb-btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 3px;
+      background: transparent;
+      color: var(--warm-brown);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: background 0.2s, border-color 0.2s;
+      border: 1px solid var(--sand);
+      cursor: pointer;
+    }
+    .lb-btn-secondary:hover { background: var(--parchment); border-color: var(--blush); }
+
+    /* Close button */
+    .lb-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px; height: 32px;
+      background: rgba(247,242,234,0.9);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      transition: background 0.2s, transform 0.2s;
+      color: var(--warm-brown);
+    }
+    .lb-close:hover { background: #fff; transform: scale(1.1); }
+
+    /* Responsive lightbox */
+    @media (max-width: 780px) {
+      .lb-modal {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        max-height: 95vh;
+        overflow-y: auto;
+      }
+      .lb-image-panel { min-height: 280px; }
+      .lb-main-img, .lb-placeholder-main { min-height: 280px; }
+      .lb-info-panel {
+        grid-column: 1;
+        grid-row: 3;
+        border-left: none;
+        border-top: 1px solid var(--sand);
+        padding: 24px 20px;
+      }
+      .lb-thumbs { grid-row: 2; }
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* Page-level padding */
+    @media (max-width: 600px) {
+      .page { padding: 0 18px 80px; }
+      .cta-strip { padding: 36px 24px; }
+      .page-footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- Top bar -->
+    <div class="topbar">
+      <a href="links.html" class="back-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+          <path d="M19 12H5M5 12l7 7M5 12l7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back
+      </a>
+
+      <img src="images/logo.png" alt="The Vigarinho Workshop" class="topbar-logo">
+
+      <a href="mailto:info@vigarinhoworkshop.com?subject=Custom%20Order%20Request" class="topbar-cta">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+          <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" fill="currentColor"/>
+        </svg>
+        Custom Order
+      </a>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="eyebrow">
+        <span class="eyebrow-line"></span>
+        The Vigarinho Workshop
+        <span class="eyebrow-line"></span>
+      </div>
+      <h1>Our <em>Portfolio</em></h1>
+      <p class="subtitle">Handcrafted pieces made with care &amp; intention</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterCards('all', this)">All Work</button>
+      <button class="filter-btn" onclick="filterCards('gifts', this)">Gifts</button>
+      <button class="filter-btn" onclick="filterCards('decor', this)">Home Decor</button>
+      <button class="filter-btn" onclick="filterCards('custom', this)">Custom Orders</button>
+      <button class="filter-btn" onclick="filterCards('seasonal', this)">Seasonal</button>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid" id="grid">
+
+      <!-- Card 1 — Personalised Coasters -->
+      <div class="product-card" data-category="gifts" onclick="openLightbox(0)">
+        <div class="card-img-wrap">
+          <div class="card-placeholder-bg">
+            <svg class="placeholder-icon" width="56" height="56" viewBox="0 0 24 24" fill="none">
+              <path d="M20 12v10H4V12" stroke="var(--terracotta)" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M22 7H2v5h20V7z" stroke="var(--terracotta)" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z" stroke="var(--terracotta)" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+            <span class="placeholder-caption">Add your photo</span>
+          </div>
+          <div class="card-category-chip">Gifts</div>
+          <div class="photo-count">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5" stroke="currentColor" stroke-width="2"/>
+              <path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            3 photos
+          </div>
+          <div class="card-overlay">
+            <span class="overlay-peek">View piece →</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Personalised Coasters</h3>
+          <p class="card-desc-short">Custom engraved coasters for birthdays, anniversaries, and special occasions.</p>
+          <div class="card-footer-row">
+            <span class="status-dot">Available</span>
+            <span class="view-more">Details →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 — Rustic Wall Sign -->
+      <div class="product-card" data-category="decor" onclick="openLightbox(1)">
+        <div class="card-img-wrap">
+          <div class="card-placeholder-bg">
+            <svg class="placeholder-icon" width="56" height="56" viewBox="0 0 24 24" fill="none">
+              <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="var(--terracotta)" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M9 22V12h6v10" stroke="var(--terracotta)" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+            <span class="placeholder-caption">Add your photo</span>
+          </div>
+          <div class="card-category-chip">Home Decor</div>
+          <div class="photo-count">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5" stroke="currentColor" stroke-width="2"/>
+              <path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            4 photos
+          </div>
+          <div class="card-overlay">
+            <span class="overlay-peek">View piece →</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Rustic Wall Sign</h3>
+          <p class="card-desc-short">Hand-painted wooden signs with custom quotes, sayings, or family names.</p>
+          <div class="card-footer-row">
+            <span class="status-dot">Available</span>
+            <span class="view-more">Details →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 — Engraved Keepsake -->
+      <div class="product-card" data-category="custom" onclick="openLightbox(2)">
+        <div class="card-img-wrap">
+          <div class="card-placeholder-bg">
+            <svg class="placeholder-icon" width="56" height="56" viewBox="0 0 24 24" fill="none">
+              <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" stroke="var(--terracotta)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="placeholder-caption">Add your photo</span>
+          </div>
+          <div class="card-category-chip">Custom Orders</div>
+          <div class="photo-count">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5" stroke="currentColor" stroke-width="2"/>
+              <path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            3 photos
+          </div>
+          <div class="card-overlay">
+            <span class="overlay-peek">View piece →</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Engraved Keepsake</h3>
+          <p class="card-desc-short">Laser-engraved keepsakes tailored to your vision — names, dates, illustrations, and more.</p>
+          <div class="card-footer-row">
+            <span class="status-dot custom">Made to order</span>
+            <span class="view-more">Details →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 — Christmas Ornament Set -->
+      <div class="product-card" data-category="seasonal" onclick="openLightbox(3)">
+        <div class="card-img-wrap">
+          <div class="card-placeholder-bg">
+            <svg class="placeholder-icon" width="56" height="56" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke="var(--terracotta)" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+            <span class="placeholder-caption">Add your photo</span>
+          </div>
+          <div class="card-category-chip">Seasonal</div>
+          <div class="photo-count">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5" stroke="currentColor" stroke-width="2"/>
+              <path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            3 photos
+          </div>
+          <div class="card-overlay">
+            <span class="overlay-peek">View piece →</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Christmas Ornament Set</h3>
+          <p class="card-desc-short">Beautifully crafted wooden ornaments, personalised with names or messages for the holidays.</p>
+          <div class="card-footer-row">
+            <span class="status-dot seasonal">Seasonal</span>
+            <span class="view-more">Details →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 — Wedding Memory Frame -->
+      <div class="product-card" data-category="gifts" onclick="openLightbox(4)">
+        <div class="card-img-wrap">
+          <div class="card-placeholder-bg">
+            <svg class="placeholder-icon" width="56" height="56" viewBox="0 0 24 24" fill="none">
+              <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z" stroke="var(--terracotta)" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+            <span class="placeholder-caption">Add your photo</span>
+          </div>
+          <div class="card-category-chip">Gifts</div>
+          <div class="photo-count">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5" stroke="currentColor" stroke-width="2"/>
+              <path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            4 photos
+          </div>
+          <div class="card-overlay">
+            <span class="overlay-peek">View piece →</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Wedding Memory Frame</h3>
+          <p class="card-desc-short">Handcrafted wooden frames engraved with the couple's names and wedding date.</p>
+          <div class="card-footer-row">
+            <span class="status-dot">Available</span>
+            <span class="view-more">Details →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 — Serving Board -->
+      <div class="product-card" data-category="decor" onclick="openLightbox(5)">
+        <div class="card-img-wrap">
+          <div class="card-placeholder-bg">
+            <svg class="placeholder-icon" width="56" height="56" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="3" width="20" height="14" rx="2" stroke="var(--terracotta)" stroke-width="1.3"/>
+              <path d="M8 21h8M12 17v4" stroke="var(--terracotta)" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+            <span class="placeholder-caption">Add your photo</span>
+          </div>
+          <div class="card-category-chip">Home Decor</div>
+          <div class="photo-count">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5" stroke="currentColor" stroke-width="2"/>
+              <path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            3 photos
+          </div>
+          <div class="card-overlay">
+            <span class="overlay-peek">View piece →</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Serving Board</h3>
+          <p class="card-desc-short">Solid wood serving boards, optionally engraved with a monogram or family crest.</p>
+          <div class="card-footer-row">
+            <span class="status-dot custom">Made to order</span>
+            <span class="view-more">Details →</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CTA strip -->
+    <div class="cta-strip">
+      <div class="cta-strip-content">
+        <h2 class="cta-heading">Let's make something together</h2>
+        <p class="cta-sub">Every piece can be personalised. Reach out to discuss your vision.</p>
+        <a href="mailto:info@vigarinhoworkshop.com?subject=Custom%20Order%20Request" class="cta-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" fill="currentColor"/>
+          </svg>
+          Request a Custom Order
+        </a>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="page-footer">
+      <span class="footer-text">© 2025 The Vigarinho Workshop — Handcrafted with love</span>
+      <div class="footer-links">
+        <a href="links.html">Home</a>
+        <a href="https://instagram.com/davidvigarinho" target="_blank">Instagram</a>
+        <a href="mailto:info@vigarinhoworkshop.com">Contact</a>
+      </div>
+    </div>
+
+  </div><!-- /page -->
+
+
+  <!-- ═════════ LIGHTBOX ═════════ -->
+  <div class="lb-backdrop" id="lb" onclick="closeLightboxBg(event)">
+    <div class="lb-modal" id="lb-modal">
+
+      <!-- Close -->
+      <button class="lb-close" onclick="closeLightbox()" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+          <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <!-- Image panel -->
+      <div class="lb-image-panel" id="lb-img-panel">
+        <div class="lb-placeholder-main" id="lb-main-visual">
+          <!-- JS fills this -->
+        </div>
+        <button class="lb-arrow prev" id="lb-prev" onclick="changePhoto(-1)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="lb-arrow next" id="lb-next" onclick="changePhoto(1)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="lb-counter" id="lb-counter">1 / 1</div>
+      </div>
+
+      <!-- Thumbnail strip -->
+      <div class="lb-thumbs" id="lb-thumbs"></div>
+
+      <!-- Info panel -->
+      <div class="lb-info-panel">
+        <p class="lb-category" id="lb-cat"></p>
+        <h2 class="lb-title" id="lb-title"></h2>
+        <span class="lb-status" id="lb-status"></span>
+        <div class="lb-divider"></div>
+        <p class="lb-desc" id="lb-desc"></p>
+        <ul class="lb-details" id="lb-details"></ul>
+        <div class="lb-actions">
+          <a id="lb-order-btn" href="#" class="lb-btn-primary">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+              <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z" fill="currentColor"/>
+            </svg>
+            Enquire About This Piece
+          </a>
+          <a id="lb-etsy-btn" href="https://www.etsy.com/shop/YOURSHOPNAME" target="_blank" class="lb-btn-secondary">
+            View on Etsy
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <script>
+    /* ── Product data ── */
+    const products = [
+      {
+        category: 'Gifts',
+        title: 'Personalised Coasters',
+        status: 'available',
+        statusLabel: 'Available',
+        desc: 'Our custom engraved wooden gift boxes are crafted from sustainably sourced hardwood and finished by hand. Each box can be personalised with a name, date, short message, or monogram — making it a truly one-of-a-kind gift for birthdays, anniversaries, weddings, and special occasions.',
+        details: [
+          { icon: 'material', label: 'Material', value: 'Sustainably sourced cork' },
+          { icon: 'sizes',    label: 'Diameter / Thickness',    value: '10cm / 1cm' },
+          { icon: 'lead',     label: 'Lead time', value: '5–7 business days' },
+          { icon: 'custom',   label: 'Personalisation', value: 'Graphics, name, date, message or monogram' },
+        ],
+        photos: ['images/portfolio/Coasters/DSCF1731.jpg', 'images/portfolio/Coasters/DSCF1716.jpg' ,'images/portfolio/Coasters/DSCF1719.jpg', 'images/portfolio/Coasters/DSCF1735.jpg'],
+        orderLink: 'mailto:info@vigarinhoworkshop.com?subject=Order%20-%20Personalised%20Gift%20Box',
+      },
+      {
+        category: 'Home Decor',
+        title: 'Rustic Wall Sign',
+        status: 'available',
+        statusLabel: 'Available',
+        desc: 'Hand-painted on solid pine, our rustic wall signs bring warmth and character to any room. Choose from existing designs or request something completely bespoke — your family name, a favourite quote, coordinates of a special place, or anything that tells your story.',
+        details: [
+          { icon: 'material', label: 'Material', value: 'Solid pine, hand-painted finish' },
+          { icon: 'sizes',    label: 'Sizes',    value: 'A4, A3, custom sizes on request' },
+          { icon: 'lead',     label: 'Lead time', value: '7–10 business days' },
+          { icon: 'custom',   label: 'Personalisation', value: 'Full custom text & layout' },
+        ],
+        photos: [null, null, null, null],
+        orderLink: 'mailto:info@vigarinhoworkshop.com?subject=Order%20-%20Rustic%20Wall%20Sign',
+      },
+      {
+        category: 'Custom Orders',
+        title: 'Engraved Keepsake',
+        status: 'custom',
+        statusLabel: 'Made to order',
+        desc: 'Our most personal offering — fully bespoke engraved pieces designed around your vision. Provide a name, date, illustration, or concept, and we will bring it to life in wood. Popular for new baby gifts, retirement presents, memorial pieces, and more.',
+        details: [
+          { icon: 'material', label: 'Material', value: 'Hardwood of your choice' },
+          { icon: 'sizes',    label: 'Sizes',    value: 'Fully custom to your spec' },
+          { icon: 'lead',     label: 'Lead time', value: '10–14 business days' },
+          { icon: 'custom',   label: 'Personalisation', value: 'No limits — you dream it, we make it' },
+        ],
+        photos: [null, null, null],
+        orderLink: 'mailto:info@vigarinhoworkshop.com?subject=Custom%20Order%20Request%20-%20Engraved%20Keepsake',
+      },
+      {
+        category: 'Seasonal',
+        title: 'Christmas Ornament Set',
+        status: 'seasonal',
+        statusLabel: 'Seasonal',
+        desc: 'Celebrate the season with beautifully crafted wooden ornaments. Each set includes five pieces, hand-sanded to a smooth finish and personalised with names or a short message. Heartfelt stocking fillers or thoughtful gifts for families, couples, and children.',
+        details: [
+          { icon: 'material', label: 'Material', value: 'Birch plywood, food-safe lacquer' },
+          { icon: 'sizes',    label: 'Set contents', value: '5 ornaments per set' },
+          { icon: 'lead',     label: 'Lead time', value: '5–7 business days' },
+          { icon: 'custom',   label: 'Personalisation', value: 'Name or short message per ornament' },
+        ],
+        photos: [null, null, null],
+        orderLink: 'mailto:info@vigarinhoworkshop.com?subject=Order%20-%20Christmas%20Ornament%20Set',
+      },
+      {
+        category: 'Gifts',
+        title: 'Wedding Memory Frame',
+        status: 'available',
+        statusLabel: 'Available',
+        desc: 'A timeless wedding gift — handcrafted wooden frames laser-engraved with the couple\'s names and wedding date. The frame holds a 5×7 photo and sits beautifully on any shelf or mantel. Available in oak, walnut, and pine. Personalise with a message on the back.',
+        details: [
+          { icon: 'material', label: 'Material', value: 'Oak, walnut or pine' },
+          { icon: 'sizes',    label: 'Photo size', value: 'Fits 5×7 inch print' },
+          { icon: 'lead',     label: 'Lead time', value: '7–10 business days' },
+          { icon: 'custom',   label: 'Personalisation', value: 'Names, date & back inscription' },
+        ],
+        photos: [null, null, null, null],
+        orderLink: 'mailto:info@vigarinhoworkshop.com?subject=Order%20-%20Wedding%20Memory%20Frame',
+      },
+      {
+        category: 'Home Decor',
+        title: 'Serving Board',
+        status: 'custom',
+        statusLabel: 'Made to order',
+        desc: 'Solid wood serving boards crafted from a single piece of hardwood — no joins, no glue. Each board is shaped, sanded, and finished with food-safe oil by hand. Optionally engraved with a monogram, family name, or crest. A beautiful functional piece that doubles as a display item.',
+        details: [
+          { icon: 'material', label: 'Material', value: 'Single-piece hardwood, food-safe oil' },
+          { icon: 'sizes',    label: 'Sizes',    value: 'Small, medium, large charcuterie' },
+          { icon: 'lead',     label: 'Lead time', value: '10–14 business days' },
+          { icon: 'custom',   label: 'Personalisation', value: 'Monogram, name or crest engraving' },
+        ],
+        photos: [null, null, null],
+        orderLink: 'mailto:info@vigarinhoworkshop.com?subject=Order%20-%20Serving%20Board',
+      },
+    ];
+
+    /* ── State ── */
+    let currentProduct = 0;
+    let currentPhoto   = 0;
+
+    /* ── Detail icons ── */
+    const detailIcons = {
+      material: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
+      sizes:    `<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18" stroke="currentColor" stroke-width="1.8"/></svg>`,
+      lead:     `<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      custom:   `<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
+    };
+
+    /* ── Build thumbnail ── */
+    function buildThumb(photoSrc, index) {
+      const div = document.createElement('div');
+      div.className = 'lb-thumb' + (index === 0 ? ' active' : '');
+      div.onclick = () => goToPhoto(index);
+
+      if (photoSrc) {
+        const img = document.createElement('img');
+        img.src = photoSrc;
+        img.alt = '';
+        div.appendChild(img);
+      } else {
+        const inner = document.createElement('div');
+        inner.className = 'lb-thumb-placeholder';
+        inner.textContent = (index + 1);
+        div.appendChild(inner);
+      }
+      return div;
+    }
+
+    /* ── Build main image ── */
+    function buildMainVisual(photoSrc) {
+      if (photoSrc) {
+        return `<img src="${photoSrc}" alt="" class="lb-main-img">`;
+      }
+      return `
+        <div class="lb-placeholder-main">
+          <svg class="placeholder-icon" width="64" height="64" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="18" height="18" rx="2" stroke="var(--terracotta)" stroke-width="1.4"/>
+            <circle cx="8.5" cy="8.5" r="1.5" stroke="var(--terracotta)" stroke-width="1.4"/>
+            <path d="M21 15l-5-5L5 21" stroke="var(--terracotta)" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span class="add-label">Add your photo here</span>
+        </div>`;
+    }
+
+    /* ── Open lightbox ── */
+    function openLightbox(index) {
+      currentProduct = index;
+      currentPhoto   = 0;
+      const p = products[index];
+
+      /* Info panel */
+      document.getElementById('lb-cat').textContent     = p.category;
+      document.getElementById('lb-title').textContent   = p.title;
+      document.getElementById('lb-desc').textContent    = p.desc;
+      document.getElementById('lb-order-btn').href      = p.orderLink;
+
+      const statusEl = document.getElementById('lb-status');
+      statusEl.textContent  = p.statusLabel;
+      statusEl.className    = 'lb-status ' + p.status;
+
+      /* Details list */
+      const detailsEl = document.getElementById('lb-details');
+      detailsEl.innerHTML = p.details.map(d => `
+        <li>
+          ${detailIcons[d.icon] || ''}
+          <span><strong>${d.label}:</strong> ${d.value}</span>
+        </li>`).join('');
+
+      /* Thumbnails */
+      const thumbsEl = document.getElementById('lb-thumbs');
+      thumbsEl.innerHTML = '';
+      p.photos.forEach((src, i) => {
+        thumbsEl.appendChild(buildThumb(src, i));
+      });
+
+      /* Main image */
+      document.getElementById('lb-main-visual').outerHTML; // noop
+      document.getElementById('lb-img-panel').querySelector('#lb-main-visual') ||
+        document.getElementById('lb-main-visual');
+      document.getElementById('lb-main-visual').innerHTML = buildMainVisual(p.photos[0]);
+
+      updateArrows();
+      updateCounter();
+
+      document.getElementById('lb').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    /* ── Navigate photos ── */
+    function goToPhoto(index) {
+      const p = products[currentProduct];
+      if (index < 0 || index >= p.photos.length) return;
+      currentPhoto = index;
+
+      /* Swap main visual */
+      const mainWrap = document.getElementById('lb-main-visual');
+      mainWrap.style.opacity = '0';
+      setTimeout(() => {
+        mainWrap.innerHTML = buildMainVisual(p.photos[currentPhoto]);
+        mainWrap.style.opacity = '1';
+      }, 180);
+
+      /* Update thumbnails */
+      document.querySelectorAll('.lb-thumb').forEach((t, i) => {
+        t.classList.toggle('active', i === currentPhoto);
+      });
+
+      updateArrows();
+      updateCounter();
+    }
+
+    function changePhoto(dir) { goToPhoto(currentPhoto + dir); }
+
+    function updateArrows() {
+      const p = products[currentProduct];
+      document.getElementById('lb-prev').hidden = currentPhoto === 0;
+      document.getElementById('lb-next').hidden = currentPhoto === p.photos.length - 1;
+    }
+
+    function updateCounter() {
+      const p = products[currentProduct];
+      document.getElementById('lb-counter').textContent =
+        `${currentPhoto + 1} / ${p.photos.length}`;
+    }
+
+    /* ── Close lightbox ── */
+    function closeLightbox() {
+      document.getElementById('lb').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function closeLightboxBg(e) {
+      if (e.target === document.getElementById('lb')) closeLightbox();
+    }
+
+    /* ── Filter ── */
+    function filterCards(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.product-card').forEach(card => {
+        card.style.display =
+          (category === 'all' || card.dataset.category === category) ? '' : 'none';
+      });
+    }
+
+    /* ── Keyboard ── */
+    document.addEventListener('keydown', e => {
+      if (!document.getElementById('lb').classList.contains('open')) return;
+      if (e.key === 'Escape')       closeLightbox();
+      if (e.key === 'ArrowLeft')    changePhoto(-1);
+      if (e.key === 'ArrowRight')   changePhoto(1);
+    });
+
+    /* ── Touch swipe on main image ── */
+    let touchStartX = 0;
+    document.getElementById('lb-img-panel').addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    document.getElementById('lb-img-panel').addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 50) changePhoto(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    /* ── Initialise card cover images from products data ── */
+    function initCardImages() {
+      document.querySelectorAll('.product-card').forEach((card, i) => {
+        const firstPhoto = products[i] && products[i].photos[0];
+        if (!firstPhoto) return;
+        const wrap = card.querySelector('.card-img-wrap');
+        if (!wrap) return;
+        /* Replace the placeholder div with a real img */
+        const placeholder = wrap.querySelector('.card-placeholder-bg');
+        const img = document.createElement('img');
+        img.src = firstPhoto;
+        img.alt = products[i].title;
+        img.className = 'card-img';
+        if (placeholder) {
+          wrap.replaceChild(img, placeholder);
+        } else {
+          wrap.insertBefore(img, wrap.firstChild);
+        }
+        /* Update photo count badge */
+        const badge = wrap.querySelector('.photo-count');
+        if (badge) {
+          const count = products[i].photos.length;
+          badge.innerHTML = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.5" stroke="currentColor" stroke-width="2"/><path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> ${count} photo${count !== 1 ? 's' : ''}`;
+        }
+      });
+    }
+
+    initCardImages();
+  </script>
+
+</body>
+</html>
